@@ -77,6 +77,8 @@ Estación modular — el operador elige la prueba:
 - 7 patologías: normal, glaucoma, edema, drusen, epiretinal, DMAE seca/húmeda
 - Severidad escala todas las distorsiones (leve/moderado/severo)
 - Params opcionales: RNFL promedio, GCL+IPL, macular central
+- **Controles de escaneo**: patrón (raster/radial/línea/circular), densidad (49/97/193), promedios (1-10x), eye tracking
+- **Joystick + mentonera**: alineación obligatoria antes de escanear
 
 ### Campo Visual (LabSim HFA-III)
 - **El paciente es un agente**: responde a cada estímulo según su sensibilidad real + cooperación + fatiga
@@ -91,6 +93,8 @@ Estación modular — el operador elige la prueba:
 - 13 patologías de fondo de ojo
 - Generación procedural de disco óptico, vasos, mácula, lesiones
 - Captura con flash simulado
+- **Controles de equipo**: filtros (color, aneritra, azul cobalto, infrarrojo), compensación dióptrica (-20 a +20D), ángulo de captura (30°/45°/60°), intensidad de flash
+- **Joystick + mentonera**: posicionamiento del paciente obligatorio antes de capturar
 
 ### Topógrafo de Placido (LabSim)
 - Mapas: axial, tangencial, elevación, paquimetría
@@ -98,7 +102,15 @@ Estación modular — el operador elige la prueba:
 - Params opcionales: K1/K2, CCT, punto más delgado
 - Índices queratométricos: SimK, Kmax, cilindro, ISA, IHD
 
-### Tomógrafo Scheimpflug (LabSim SA-1) — NUEVO
+### Autorefractómetro (LabSim AR-500)
+- Medición automática de refracción objetiva: esfera, cilindro, eje
+- 3 mediciones individuales + promedio
+- Queratometría (K1, K2) y distancia pupilar
+- Indicador de confiabilidad (afectado por calidad de alineación)
+- Pantalla LCD tipo printout con formato estándar
+- **Joystick + mentonera**: alineación obligatoria, calidad afecta varianza de mediciones
+
+### Tomógrafo Scheimpflug (LabSim SA-1)
 Equipo separado del topógrafo de Placido:
 - **Corte Scheimpflug**: imagen de sección transversal de cámara anterior (córnea, iris, cristalino)
 - Mapas de elevación anterior y posterior
@@ -123,6 +135,7 @@ PatientData = {
     "oct": { ... },
     "vng": { ... },
     "scheimpflug": { ... },
+    "autoref": { ... },
     // agregar nuevo simulador = nuevo key, sin tocar nada más
   }
 }

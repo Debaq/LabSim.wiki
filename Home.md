@@ -35,6 +35,7 @@ Los pacientes tienen **personalidad**, **voz** y **memoria**. Los equipos respon
 | Retinógrafo | — | Oftalmología |
 | Topógrafo de Placido | — | Oftalmología |
 | Tomógrafo Scheimpflug | SA-1 | Oftalmología |
+| Autorefractómetro | AR-500 | Oftalmología |
 
 ---
 
