@@ -1,63 +1,95 @@
 # Flujo del Sistema
 
-## Capa Admin — Infraestructura
+> *El Centro no se crea — emerge cuando dos docentes comparten estudiantes y ambos les ponen agenda.*
 
-El admin gestiona lo **estructural**, no lo pedagógico:
+---
 
-- Base de datos de **pacientes simulados** activos
-- **Aplicaciones activas** en el desktop (qué simuladores están disponibles)
-- **Docentes/instructores** y sus **cursos** (creación)
-- Configuración global de la institución
+## Tres capas de gestión
 
-## Capa Docente — Pedagogía
+### Admin — Infraestructura
 
-El docente gestiona el **contenido y la actividad**:
+| Función | Detalle |
+|---------|---------|
+| Instituciones | Multi-tenant, configuración por institución |
+| Aplicaciones | Qué simuladores están activos en el desktop |
+| Docentes | Crear cuentas de staff |
+| Cursos | Estructura organizacional (docente gestiona contenido) |
+| Pacientes base | Pool de pacientes simulados del sistema |
 
-- **Unidades de aprendizaje** con objetivos verificables
-- **Material educativo**
-- **Actividades** semanales, diarias, o por sesiones cortas
-- **Crear pacientes** (compartidos o privados)
-- **Registrar estudiantes** por CSV con contraseña temporal = identificador
-- **Agenda del centro**: visibilidad cruzada con otros docentes que comparten estudiantes
-- **Configuración de sesión** por cita: cooperación del paciente, artefactos por equipo
+### Docente — Pedagogía
 
-## Capa Estudiante — El Día Clínico
+| Función | Detalle |
+|---------|---------|
+| Unidades de aprendizaje | Objetivos claros y verificables |
+| Actividades | Semanales, diarias, o por sesiones cortas |
+| Crear pacientes | Compartidos o privados (configurable por admin) |
+| Registrar estudiantes | **CSV** con contraseña temporal = identificador |
+| Agenda | Visibilidad cruzada con otros docentes |
+| Configuración de sesión | Cooperación, artefactos por equipo (invisible para estudiante) |
 
-### Sin agenda = modo exploración
-- Puede abrir los simuladores pero no hay pacientes
-- Karime no está disponible (fuera de horario)
-- Solo explora libremente
+### Estudiante — El día clínico
 
-### Con agenda = simulación completa
+| Estado | Qué puede hacer |
+|--------|----------------|
+| **Sin agenda** | Explorar simuladores libremente. Sin pacientes. Sin Karime. |
+| **Con agenda** | Día clínico completo |
+
+---
+
+## Flujo del día clínico
 
 ```
-1. Abrir agenda → ver citas del día
-2. Llamar al paciente → el paciente aparece en chat con voz y personalidad
-3. Karime inicia presión de tiempo
-4. Hacer exámenes → los simuladores muestran datos del paciente
-5. Crear evolución clínica → ficha MINSAL
-6. Derivar si necesario → interconsulta
-7. Finalizar atención → log de memoria del paciente
-8. Karime avisa del siguiente paciente
-9. Reuniones clínicas con compañeros → actas, planes de mejora
+ Abrir agenda
+    │
+    ▼
+ Llamar paciente ──→ Paciente aparece en chat (voz, personalidad)
+    │                 Karime inicia timer de presión
+    ▼
+ Hacer exámenes ───→ Simuladores muestran datos del paciente
+    │                 Eventos se registran en timeline
+    ▼
+ Crear evolución ──→ Ficha clínica MINSAL (motivo, anamnesis, examen, plan)
+    │
+    ▼
+ ¿Derivar? ────────→ Interconsulta a otra especialidad
+    │
+    ▼
+ Finalizar ────────→ Log de memoria del paciente
+    │                 Karime avisa del siguiente
+    ▼
+ Reuniones ────────→ Actas + planes de mejora
 ```
 
-## El Centro es Emergente
+---
 
-Nadie "crea" el Centro. Emerge cuando dos docentes comparten estudiantes y ambos les agendan citas. El Centro es la **vista unificada** del día clínico del estudiante.
+## El Centro Emergente
 
-Cuando Docente A ve que sus estudiantes tienen citas de Docente B → ahí está el Centro. La agenda es global por estudiante, no por curso.
+Nadie dice "voy a crear un Centro". No hay botón para eso.
 
-## Supervisión Docente
+El Centro **aparece** cuando:
+1. Docente A tiene curso con estudiantes [1, 2, 3]
+2. Docente B tiene curso con estudiantes [2, 3, 4]
+3. Ambos agendan citas
+4. Docente A ve que estudiantes 2 y 3 tienen citas de Docente B
 
-El docente no ve en tiempo real (eso satura todo). Ve:
+**La agenda es global por estudiante, no por curso.**
 
-- **Tablero de estado**: quién se presentó, quién atiende, quién se atrasó
-- **Checkpoints de validación**: el paciente no se retira hasta que el docente valide el procedimiento (configurable por nivel del estudiante)
+### Detección de conflictos
 
-## La Clínica Nunca Cierra
+Si Docente A agenda audiometría a las 10:00 para María, y Docente B agenda OCT a las 10:00 para María → conflicto marcado, ambos lo ven.
 
-- El Centro es permanente, como un hospital
-- Los procesos pedagógicos tienen inicio y fin
-- Cuando terminan, los estudiantes dejan de asistir
-- Se guardan stats para ver evolución
+---
+
+## Supervisión docente
+
+| Mecanismo | Descripción |
+|-----------|-------------|
+| **Tablero** | Quién se presentó, quién atiende, quién se atrasó |
+| **Checkpoints** | Paciente no se retira hasta validación del docente |
+| **Configurable** | Principiantes: más checkpoints. Avanzados: menos |
+
+---
+
+## La clínica nunca cierra
+
+El Centro es permanente. Los procesos pedagógicos tienen inicio y fin. Cuando terminan, los estudiantes simplemente dejan de asistir. Se guardan estadísticas para ver evolución.

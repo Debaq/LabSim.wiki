@@ -1,4 +1,8 @@
-# LabSim — Visión General
+# Visión General
+
+> *LabSim nació para resolver un problema real: los estudiantes de salud no tienen acceso a los equipos que necesitan aprender a usar.*
+
+---
 
 ## Qué es LabSim
 
@@ -6,51 +10,59 @@ LabSim es una **plataforma de simulación clínica educativa** donde estudiantes
 
 ## El problema
 
-Un audiómetro cuesta USD $5.000-$15.000. Un campímetro $20.000+. Un OCT $50.000-$150.000. Las universidades tienen pocos equipos y muchos estudiantes. El resultado: los profesionales llegan a sus primeras prácticas sin haber tocado el instrumental real.
+| Equipo | Costo USD | Consecuencia |
+|--------|-----------|--------------|
+| Audiómetro clínico | $5.000 - $15.000 | Estudiantes no practican enmascaramiento |
+| Campímetro | $20.000+ | No interpretan defectos de campo visual |
+| OCT | $50.000 - $150.000 | No leen scans retinianos |
+| VNG | $30.000+ | Nunca ven un nistagmo en vivo |
+| Topógrafo corneal | $25.000+ | No reconocen queratocono |
+
+Las universidades tienen pocos equipos y muchos estudiantes. El resultado: los profesionales llegan a sus primeras prácticas sin haber tocado el instrumental de su disciplina.
 
 ## La solución
 
-LabSim simula el día completo de un profesional en un centro clínico:
+El estudiante **vive un día clínico completo**:
 
-1. El estudiante abre la app y ve su **agenda** de pacientes del día
-2. **Llama al paciente** — un personaje con personalidad, voz e historia propia
-3. **Usa los simuladores** (audiómetro, impedanciómetro, OCT, etc.) que responden con datos del paciente
+1. Abre la app y ve su **agenda** de pacientes
+2. **Llama al paciente** — un personaje con personalidad, voz e historia
+3. **Usa los simuladores** que responden con datos del paciente
 4. **Crea evoluciones clínicas** en la ficha (norma MINSAL Chile)
 5. **Deriva** si es necesario mediante interconsultas
 6. **Participa en reuniones clínicas** con compañeros
-7. Todo bajo la presión de **Karime**, la secretaria que avisa si se atrasa
+7. Todo bajo la presión de **Karime**, la secretaria del centro
 
-Los pacientes evolucionan, recuerdan atenciones anteriores, y los docentes observan todo.
+## Arquitectura — 9 capas
 
-## Arquitectura del sistema (9 capas)
-
-```
-Capa 0: Instituciones + Usuarios (multi-tenant)
-Capa 1: Cursos + Inscripción de estudiantes (CSV)
-Capa 2: Agenda global con visibilidad cruzada entre docentes
-Capa 3: Pacientes vivos (personalidad, memoria, estados)
-Capa 4: Simuladores conectados al paciente en atención
-Capa 5: Larissa (ficha clínica real con evoluciones/interconsultas)
-Capa 6: Karime + presión de tiempo + feedback pacientes
-Capa 7: Reuniones clínicas, actas, planes de mejora
-Capa 8: Supervisión docente (tablero + checkpoints de validación)
-Capa 9: Stats y reportes del centro
-```
+| Capa | Función |
+|------|---------|
+| **0-1** | Instituciones, usuarios, cursos, inscripción CSV |
+| **2** | Agenda global con visibilidad cruzada y conflictos |
+| **3-4** | Pacientes vivos (personalidad, memoria, LLM) + simuladores conectados |
+| **5-6** | Larissa (ficha clínica real) + Karime (presión de tiempo) |
+| **7-8** | Reuniones clínicas, planes de mejora, supervisión con checkpoints |
+| **9** | Estadísticas y reportes del centro |
 
 ## Roles
 
-| Rol | Qué hace |
-|-----|----------|
-| **Admin** | Gestiona infraestructura: instituciones, docentes, cursos, apps activas, pacientes base |
-| **Docente** | Gestiona pedagogía: unidades de aprendizaje, agenda, pacientes, actividades. Crea estudiantes (CSV) |
-| **Instructor** | Apoyo al docente: ajusta sesiones, supervisa en tiempo real |
-| **Estudiante** | Vive el día clínico: atiende pacientes, usa equipos, crea evoluciones, participa en reuniones |
+| Rol | Responsabilidad |
+|-----|-----------------|
+| **Admin** | Infraestructura: instituciones, docentes, cursos, apps activas, pacientes base |
+| **Docente** | Pedagogía: unidades de aprendizaje, agenda, pacientes, actividades. Crea estudiantes por CSV |
+| **Instructor** | Apoyo: ajusta sesiones, supervisa en tiempo real |
+| **Estudiante** | El día clínico: atiende pacientes, usa equipos, crea evoluciones, reuniones |
+
+> **El admin gestiona infraestructura. El docente gestiona pedagogía. No se mezclan.**
 
 ## Stack tecnológico
 
-```
-Frontend:  React 19 + TypeScript + Tailwind CSS + Zustand
-Backend:   Tauri 2 (Rust) + llama.cpp (LLM) + Whisper (STT) + Piper (TTS)
-Servidor:  PHP + SQLite (tmeduca.org)
-Audio:     cpal (Rust nativo, <10ms latencia)
-```
+| Capa | Tecnología | Propósito |
+|------|------------|-----------|
+| Frontend | React 19 + TypeScript + Tailwind CSS 4 | UI del escritorio simulado |
+| Estado | Zustand + React Hook Form + Zod | Stores reactivos + validación |
+| Gráficos | D3.js + SVG + Canvas | Audiogramas, trazas, mapas |
+| Runtime | Tauri 2 (Rust) | App nativa multiplataforma |
+| Audio | cpal | Síntesis en tiempo real (<10ms) |
+| IA | llama.cpp (Qwen) | Pacientes conversacionales, sin nube |
+| Voz | Whisper (STT) + Piper (TTS) | Reconocimiento y síntesis offline |
+| Servidor | PHP 8.1 + SQLite | API REST, JWT, bcrypt |
